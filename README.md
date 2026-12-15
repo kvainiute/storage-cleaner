@@ -13,8 +13,22 @@ Minimal native macOS (14+) app for checking disk usage and freeing space.
 
 ## Install
 
-Requires macOS 14 or later and the Xcode Command Line Tools (Swift 5.9+). If you don't have
-them, run `xcode-select --install`.
+Requires macOS 14 or later.
+
+### Download
+
+Download `StorageCleaner.zip` from the [latest release](https://github.com/kvainiute/storage-cleaner/releases/latest)
+(Apple Silicon only), unzip it and move `StorageCleaner.app` to `~/Applications` or `/Applications`.
+
+The app isn't notarized, so macOS blocks it the first time you open it. Go to System Settings ›
+Privacy & Security and click **Open Anyway**, or run:
+
+    xattr -dr com.apple.quarantine ~/Applications/StorageCleaner.app
+
+### Build from source
+
+Requires the Xcode Command Line Tools (Swift 5.9+). If you don't have them, run
+`xcode-select --install`.
 
     git clone https://github.com/kvainiute/storage-cleaner.git
     cd storage-cleaner
