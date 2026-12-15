@@ -11,12 +11,23 @@ Minimal native macOS (14+) app for checking disk usage and freeing space.
 - **Large files**: lists files over 100 MB in your home folder (skips `~/Library` and the
   Trash). You can show them in Finder or move them to the Trash.
 
-## Build & run
+## Install
 
+Requires macOS 14 or later and the Xcode Command Line Tools (Swift 5.9+). If you don't have
+them, run `xcode-select --install`.
+
+    git clone https://github.com/kvainiute/storage-cleaner.git
+    cd storage-cleaner
     ./build.sh
-    open build/StorageCleaner.app
+    cp -R build/StorageCleaner.app ~/Applications/
 
-Or run `swift run` while developing.
+Then open Storage Cleaner from `~/Applications` (or copy it to `/Applications` instead).
+To update, pull the latest changes and repeat the last two steps.
+
+## Development
+
+    swift run      # run without bundling
+    swift test     # run the tests
 
 To see the size of the Trash, grant the app Full Disk Access (System Settings › Privacy & Security).
 The build is ad-hoc signed, so you have to grant access again after each rebuild.
